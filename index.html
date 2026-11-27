@@ -889,9 +889,41 @@
             });
         }
 
+        // localStorage 保存 / 恢复预设金额（避免刷新后丢失）
+        const PRESET_KEY = 'rs_promo_preset_amounts_v1';
+
+        function savePresetAmounts() {
+            try {
+                localStorage.setItem(PRESET_KEY, JSON.stringify(presetAmounts));
+            } catch(e) {
+                console.warn('自动保存失败：', e);
+            }
+        }
+
+        function loadPresetAmounts() {
+            try {
+                const raw = localStorage.getItem(PRESET_KEY);
+                if(!raw) return false;
+                const saved = JSON.parse(raw);
+                PAIRS.forEach(p => {
+                    if(saved && saved[p]) {
+                        presetAmounts[p].act = String(saved[p].act ?? '');
+                        presetAmounts[p].ext = String(saved[p].ext ?? '');
+                    }
+                });
+                return true;
+            } catch(e) {
+                console.warn('读取自动保存数据失败：', e);
+                return false;
+            }
+        }
+
+        loadPresetAmounts();
+
         // 预设格输入：保存；若正是当前晋升段，立即同步到上方金额框
         window.onPresetInput = function(el) {
             presetAmounts[el.dataset.p][el.dataset.k] = el.value;
+            savePresetAmounts();
             const curPair = `${fromLevel}→${toLevel}`;
             if(el.dataset.p === curPair){
                 if(el.dataset.k === 'act' && activityAmountInput) activityAmountInput.value = el.value;
