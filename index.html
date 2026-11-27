@@ -179,6 +179,36 @@
             font-size: 0.9rem;
         }
 
+        .preset-cell {
+            background: white;
+            border-radius: 40px;
+            padding: 8px 14px;
+            text-align: center;
+            min-width: 78px;
+            font-weight: 700;
+            color: #1c5e41;
+            font-size: 0.8rem;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            align-items: center;
+        }
+
+        .preset-cell .lvname { color: #135a3c; }
+
+        .preset-cell input {
+            width: 72px;
+            padding: 5px 8px;
+            border-radius: 30px;
+            border: 2px solid #cde2d3;
+            font-weight: 600;
+            text-align: center;
+            font-size: 0.85rem;
+        }
+
+        .preset-cell input:focus { outline: none; border-color: #1e7e5a; }
+
         .calc-hint {
             font-size: 0.7rem;
             background: #fef7e0;
@@ -418,9 +448,17 @@
                 <span class="calc-hint" id="activityHint">基于差价</span>
             </div>
             <div class="bonus-item">
+                <label>💵 活动奖励金额</label>
+                <input type="number" id="activityAmount" value="" step="0.01" min="0" placeholder="RM">
+            </div>
+            <div class="bonus-item">
                 <label>🎁 额外奖励 %</label>
                 <input type="number" id="extraPercent" value="0" step="0.5" min="0">
                 <span class="calc-hint" id="extraHint">基于差价</span>
+            </div>
+            <div class="bonus-item">
+                <label>💵 额外奖励金额</label>
+                <input type="number" id="extraAmount" value="" step="0.01" min="0" placeholder="RM">
             </div>
         </div>
         <button class="copy-main-btn" id="copySpeechBtn">📋 复制晋升话术</button>
@@ -458,6 +496,14 @@
     <div class="mini-table">
         <div style="display: flex; justify-content: space-between; align-items: center;"><span style="font-weight:800;">📊 等级收益参考 (晋升后每日收入)</span></div>
         <div class="level-grid" id="levelQuickGrid"></div>
+
+        <div style="margin-top: 1.2rem; border-top: 2px solid #d5e8dc; padding-top: 1rem;">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 12px;">
+                <span style="font-weight:800; color:#135a3c;">🗂️ 每段晋升预设奖励金额</span>
+                <span class="calc-hint">选择"到等级"后自动汇总该晋升区间各段金额；百分比 &gt; 0 时仍按百分比计算，百分比为 0 时以预设金额为准</span>
+            </div>
+            <div class="level-grid" id="presetQuickGrid" style="justify-content:flex-start;"></div>
+        </div>
     </div>
 </div>
 
@@ -481,6 +527,11 @@
         let cashEnabled = false;
         let luckyEnabled = false;
 
+        // 每段晋升预设金额（R1→R2 ... R8→R9，单位 RM，可自定义）
+        const PAIRS = [];
+        for(let i = 1; i <= 8; i++) PAIRS.push(`R${i}→R${i+1}`);
+        let presetAmounts = PAIRS.reduce((m, p) => (m[p] = { act: '', ext: '' }, m), {});
+
         const fromGroup = document.getElementById('fromGroup');
         const toGroup = document.getElementById('toGroup');
         const langBtns = document.querySelectorAll('[data-lang]');
@@ -500,6 +551,9 @@
         const activityHint = document.getElementById('activityHint');
         const extraHint = document.getElementById('extraHint');
 
+        const activityAmountInput = document.getElementById('activityAmount');
+        const extraAmountInput = document.getElementById('extraAmount');
+
         function getPriceDiff() {
             const fromPrice = levelData[fromLevel]?.price || 0;
             const toPrice = levelData[toLevel]?.price || 0;
@@ -507,20 +561,35 @@
             return diff > 0 ? diff : 0;
         }
 
+        function inputNum(el) {
+            if(!el) return 0;
+            const v = parseFloat(el.value);
+            return isNaN(v) ? 0 : v;
+        }
+
+        // 活动奖励金额：百分比 > 0 时按百分比计算；否则用自定义金额
         function getActivityBonus() {
             const percent = parseFloat(activityPercentInput.value) || 0;
-            const diff = getPriceDiff();
-            return (percent / 100) * diff;
+            if(percent > 0) return (percent / 100) * getPriceDiff();
+            return inputNum(activityAmountInput);
         }
 
         function getExtraBonus() {
             const percent = parseFloat(extraPercentInput.value) || 0;
-            const diff = getPriceDiff();
-            return (percent / 100) * diff;
+            if(percent > 0) return (percent / 100) * getPriceDiff();
+            return inputNum(extraAmountInput);
         }
 
         function getTotalBonus() {
             return getActivityBonus() + getExtraBonus();
+        }
+
+        function hasAnyActivity() {
+            return getActivityBonus() > 0;
+        }
+
+        function hasAnyExtra() {
+            return getExtraBonus() > 0;
         }
 
         function formatMoneyRM(val) {
@@ -558,7 +627,7 @@
             const cashActive = cashEnabled;
             const luckyActive = luckyEnabled;
 
-            const hasAnyBonus = (activityBonus > 0 || extraBonus > 0);
+            const hasAnyBonus = hasAnyActivity() || hasAnyExtra();
             
             // title
             let titleRaw = '';
@@ -648,8 +717,8 @@
             const extraBonus = getExtraBonus();
             const total = activityBonus + extraBonus;
             const toData = levelData[to];
-            const hasAct = activityBonus > 0;
-            const hasExt = extraBonus > 0;
+            const hasAct = hasAnyActivity();
+            const hasExt = hasAnyExtra();
             const hasAny = hasAct || hasExt;
 
             // 标题
@@ -747,6 +816,7 @@
                 toLevel = `R${newToNum}`;
             }
             fromLevel = lvl;
+            applyPresetToInputs();
             refreshAll();
         }
 
@@ -760,6 +830,7 @@
             } else {
                 toLevel = lvl;
             }
+            applyPresetToInputs();
             refreshAll();
         }
 
@@ -781,6 +852,8 @@
         });
         activityPercentInput.addEventListener('input', refreshAll);
         extraPercentInput.addEventListener('input', refreshAll);
+        if(activityAmountInput) activityAmountInput.addEventListener('input', refreshAll);
+        if(extraAmountInput) extraAmountInput.addEventListener('input', refreshAll);
         cashCheck.addEventListener('change', (e) => { cashEnabled = e.target.checked; refreshAll(); });
         luckyCheck.addEventListener('change', (e) => { luckyEnabled = e.target.checked; refreshAll(); });
         
@@ -799,10 +872,60 @@
             grid.innerHTML = levels.map(l => `<div class="level-card-mini"><strong>${l}</strong><br>RM ${levelData[l].daily}/日</div>`).join('');
         }
         renderLevelGrid();
-        
+
+        // 每段晋升预设金额录入格（活动 / 额外）
+        function renderPresetGrid() {
+            const grid = document.getElementById('presetQuickGrid');
+            grid.innerHTML = PAIRS.map(p => `
+                <div class="preset-cell">
+                    <span class="lvname"><strong>${p}</strong></span>
+                    <input type="number" min="0" step="0.01" placeholder="活动RM" data-p="${p}" data-k="act" oninput="onPresetInput(this)">
+                    <input type="number" min="0" step="0.01" placeholder="额外RM" data-p="${p}" data-k="ext" oninput="onPresetInput(this)">
+                </div>`).join('');
+            PAIRS.forEach(p => {
+                grid.querySelectorAll(`input[data-p="${p}"]`).forEach(inp => {
+                    inp.value = presetAmounts[p][inp.dataset.k];
+                });
+            });
+        }
+
+        // 预设格输入：保存；若正是当前晋升段，立即同步到上方金额框
+        window.onPresetInput = function(el) {
+            presetAmounts[el.dataset.p][el.dataset.k] = el.value;
+            const curPair = `${fromLevel}→${toLevel}`;
+            if(el.dataset.p === curPair){
+                if(el.dataset.k === 'act' && activityAmountInput) activityAmountInput.value = el.value;
+                else if(el.dataset.k === 'ext' && extraAmountInput) extraAmountInput.value = el.value;
+                refreshAll();
+            }
+        };
+
+        // 覆盖当前晋升段的等级列表（跨段晋升时是 R1,R2,R3 这样的序列）
+        function levelSpanLevels() {
+            const a = parseInt(fromLevel.replace('R',''));
+            const b = parseInt(toLevel.replace('R',''));
+            const arr = [];
+            for(let i = Math.min(a,b); i < Math.max(a,b); i++) arr.push(`R${i}→R${i+1}`);
+            return arr;
+        }
+
+        // 把晋升区间内各段预设金额求和，填入上方金额框
+        function applyPresetToInputs() {
+            const needed = levelSpanLevels();
+            let act = 0, ext = 0;
+            needed.forEach(p => {
+                act += parseFloat(presetAmounts[p].act) || 0;
+                ext += parseFloat(presetAmounts[p].ext) || 0;
+            });
+            if(activityAmountInput) activityAmountInput.value = act ? String(act) : '';
+            if(extraAmountInput) extraAmountInput.value = ext ? String(ext) : '';
+        }
+
         // 默认将活动奖励和额外奖励设为0，方便测试无奖励场景
         activityPercentInput.value = '0';
         extraPercentInput.value = '0';
+        renderPresetGrid();
+        applyPresetToInputs();
         refreshAll();
     })();
 </script>
