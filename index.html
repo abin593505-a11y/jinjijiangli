@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-    <title>晋升荣耀·智能奖励｜三语话术 · 无奖励时仅显示退还</title>
+    <title>晋升荣耀·智能奖励｜三语话术 · 子账号 · 无奖励时仅显示退还</title>
     <style>
         * {
             margin: 0;
@@ -279,6 +279,16 @@
             accent-color: #d48c0c;
         }
 
+        /* 子账号样式 */
+        .subaccount-flag {
+            background: #e8f0fe;
+            border: 2px solid #4a7dff;
+            color: #1a3d8f;
+        }
+        .subaccount-flag input {
+            accent-color: #2a5cdb;
+        }
+
         .lang-bar {
             display: flex;
             justify-content: flex-end;
@@ -425,8 +435,8 @@
 </head>
 <body>
 <div class="prestige-card" id="app">
-    <h1>✨ 晋升荣耀·智能奖励 <small>差价+活动奖励+现金代码+幸运抽奖</small></h1>
-    <div class="subhead">🎯 奖励为0时仅显示全额退还 | 话术内无空行 | 三语一键复制</div>
+    <h1>✨ 晋升荣耀·智能奖励 <small>差价+活动奖励+现金代码+幸运抽奖+子账号</small></h1>
+    <div class="subhead">🎯 奖励为0时仅显示全额退还 | 话术内无空行 | 三语一键复制 | 子账号联动</div>
 
     <div class="level-zone">
         <div class="level-pair">
@@ -484,6 +494,10 @@
         <label class="flag-item super-draw-flag">
             <input type="checkbox" id="superDrawCheck"> 🎰 超级大抽奖
         </label>
+        <!-- 新增子账号按钮 -->
+        <label class="flag-item subaccount-flag">
+            <input type="checkbox" id="subAccountCheck"> 👤 子账号
+        </label>
     </div>
 
     <div class="lang-bar">
@@ -539,7 +553,8 @@
         let currentLang = 'cn';
         let cashEnabled = false;
         let luckyEnabled = false;
-        let superDrawEnabled = false; // 新增
+        let superDrawEnabled = false;
+        let subAccountEnabled = false; // 新增子账号标志
 
         // 每段晋升预设金额（R1→R2 ... R8→R9，单位 RM，可自定义）
         const PAIRS = [];
@@ -553,7 +568,8 @@
         const extraPercentInput = document.getElementById('extraPercent');
         const cashCheck = document.getElementById('cashCodeCheck');
         const luckyCheck = document.getElementById('luckyDrawCheck');
-        const superDrawCheck = document.getElementById('superDrawCheck'); // 新增
+        const superDrawCheck = document.getElementById('superDrawCheck');
+        const subAccountCheck = document.getElementById('subAccountCheck'); // 新增子账号checkbox
         const copyBtn = document.getElementById('copySpeechBtn');
 
         const speechTitleSpan = document.getElementById('speechTitle');
@@ -582,7 +598,6 @@
             return isNaN(v) ? 0 : v;
         }
 
-        // 活动奖励金额：百分比 > 0 时按百分比计算；否则用自定义金额
         function getActivityBonus() {
             const percent = parseFloat(activityPercentInput.value) || 0;
             if(percent > 0) return (percent / 100) * getPriceDiff();
@@ -628,7 +643,7 @@
             }
         }
 
-        // 生成无空行话术（紧凑）
+        // 生成无空行话术（紧凑）—— 支持子账号
         function generateOptimizedSpeech() {
             const from = fromLevel;
             const to = toLevel;
@@ -641,21 +656,37 @@
             const yearlyVal = toData.yearly;
             const cashActive = cashEnabled;
             const luckyActive = luckyEnabled;
-            const superDrawActive = superDrawEnabled; // 新增
+            const superDrawActive = superDrawEnabled;
+            const isSub = subAccountEnabled; // 子账号标志
 
             const hasAnyBonus = hasAnyActivity() || hasAnyExtra();
             const hasAnyDraw = luckyActive || superDrawActive;
-            
-            // title
-            let titleRaw = '';
-            if(currentLang === 'cn') titleRaw = `🎊 恭喜您成功从 *${from}* 晋升至 *${to}*\n您的财富增长之路，正式迈入新阶段！📈`;
-            else if(currentLang === 'en') titleRaw = `🎊 Congratulations on your promotion from *${from}* to *${to}*\nYour wealth growth journey has officially entered a new stage! 📈`;
-            else titleRaw = `🎊 Tahniah atas kenaikan pangkat anda dari *${from}* ke *${to}*\nPerjalanan pertumbuhan kekayaan anda memasuki peringkat baharu! 📈`;
 
-            // 晋升礼包部分：有奖励时显示完整版，无奖励时只显示全额退还（不加标题头）
+            // ===== 标题 =====
+            let titleRaw = '';
+            if(currentLang === 'cn'){
+                if (isSub) {
+                    titleRaw = `🎊 恭喜您的子账号成功从 *${from}* 晋升至 *${to}*\n您的财富增长之路，正式迈入新阶段！📈`;
+                } else {
+                    titleRaw = `🎊 恭喜您成功从 *${from}* 晋升至 *${to}*\n您的财富增长之路，正式迈入新阶段！📈`;
+                }
+            } else if(currentLang === 'en'){
+                if (isSub) {
+                    titleRaw = `🎊 Congratulations, your sub-account has been promoted from *${from}* to *${to}*\nYour wealth growth journey has officially entered a new stage! 📈`;
+                } else {
+                    titleRaw = `🎊 Congratulations on your promotion from *${from}* to *${to}*\nYour wealth growth journey has officially entered a new stage! 📈`;
+                }
+            } else {
+                if (isSub) {
+                    titleRaw = `🎊 Tahniah, sub-akaun anda berjaya dinaikkan pangkat dari *${from}* ke *${to}*\nPerjalanan pertumbuhan kekayaan anda memasuki peringkat baharu! 📈`;
+                } else {
+                    titleRaw = `🎊 Tahniah atas kenaikan pangkat anda dari *${from}* ke *${to}*\nPerjalanan pertumbuhan kekayaan anda memasuki peringkat baharu! 📈`;
+                }
+            }
+
+            // ===== 晋升礼包 =====
             let rewardDetail = '';
             if(hasAnyBonus) {
-                // 有奖励：显示完整礼包（含标题头、退还、奖励明细、总计）
                 if(currentLang === 'cn'){
                     let line = `💰 *晋升礼包已到账*：\n✅ *全额退还*：${from}保障金已原路返还`;
                     if(activityBonus > 0) line += `\n✅ *活动奖励*：${formatMoneyRM(activityBonus)}`;
@@ -676,7 +707,7 @@
                     rewardDetail = line;
                 }
             } else {
-                // 无奖励：只显示全额退还，不加标题头
+                // 无奖励：仅退还
                 if(currentLang === 'cn'){
                     rewardDetail = `✅ *全额退还*：${from}保障金已原路返还`;
                 } else if(currentLang === 'en'){
@@ -686,6 +717,7 @@
                 }
             }
 
+            // ===== 现金代码 =====
             let cashText = '';
             if(cashActive){
                 if(currentLang === 'cn') cashText = '*现金代码已发放，请查收* 💪';
@@ -693,7 +725,7 @@
                 else cashText = '*Kod tunai telah dihantar, sila semak* 💪';
             }
 
-            // 抽奖部分：幸运抽奖和超级大抽奖内容，分享提示只出现一次
+            // ===== 抽奖 =====
             let drawText = '';
             if (hasAnyDraw) {
                 if (currentLang === 'cn') {
@@ -735,6 +767,7 @@
                 }
             }
 
+            // ===== 收益 =====
             let incomeSection = '';
             if(currentLang === 'cn'){
                 incomeSection = `💸 *${to} 收益*：\n每个工作日：*${formatMoneyRM(dailyVal)}*\n30个工作日：*${formatMoneyRM(monthlyVal)}*\n365个工作日：*${formatMoneyRM(yearlyVal)}*`;
@@ -744,6 +777,7 @@
                 incomeSection = `💸 *Pendapatan ${to}*:\nSetiap hari bekerja: *${formatMoneyRM(dailyVal)}*\n30 hari bekerja: *${formatMoneyRM(monthlyVal)}*\n365 hari bekerja: *${formatMoneyRM(yearlyVal)}*`;
             }
 
+            // ===== 结尾 =====
             let closingLine = '';
             if(currentLang === 'cn') closingLine = '🐄💪 时间会给出最好的答案，让我们创造更多可能！✨';
             else if(currentLang === 'en') closingLine = '🐄💪 Time will give the best answer, let’s create more possibilities! ✨';
@@ -755,7 +789,7 @@
             if(drawText) parts.push(drawText);
             parts.push(incomeSection);
             parts.push(closingLine);
-            
+
             let fullSpeech = parts.join('\n');
             fullSpeech = fullSpeech.replace(/\n{2,}/g, '\n');
             return fullSpeech;
@@ -772,17 +806,30 @@
             const hasAct = hasAnyActivity();
             const hasExt = hasAnyExtra();
             const hasAny = hasAct || hasExt;
+            const isSub = subAccountEnabled;
 
             // 标题
             if(currentLang === 'cn'){
-                speechTitleSpan.innerHTML = `🎊 恭喜您成功从 <span class="hl">${from}</span> 晋升至 <span class="hl">${to}</span><br>您的财富增长之路，正式迈入新阶段！📈`;
+                if (isSub) {
+                    speechTitleSpan.innerHTML = `🎊 恭喜您的子账号成功从 <span class="hl">${from}</span> 晋升至 <span class="hl">${to}</span><br>您的财富增长之路，正式迈入新阶段！📈`;
+                } else {
+                    speechTitleSpan.innerHTML = `🎊 恭喜您成功从 <span class="hl">${from}</span> 晋升至 <span class="hl">${to}</span><br>您的财富增长之路，正式迈入新阶段！📈`;
+                }
             } else if(currentLang === 'en'){
-                speechTitleSpan.innerHTML = `🎊 Congratulations on your promotion from <span class="hl">${from}</span> to <span class="hl">${to}</span><br>Your wealth growth journey has entered a new stage! 📈`;
+                if (isSub) {
+                    speechTitleSpan.innerHTML = `🎊 Congratulations, your sub-account has been promoted from <span class="hl">${from}</span> to <span class="hl">${to}</span><br>Your wealth growth journey has entered a new stage! 📈`;
+                } else {
+                    speechTitleSpan.innerHTML = `🎊 Congratulations on your promotion from <span class="hl">${from}</span> to <span class="hl">${to}</span><br>Your wealth growth journey has entered a new stage! 📈`;
+                }
             } else {
-                speechTitleSpan.innerHTML = `🎊 Tahniah atas kenaikan pangkat anda dari <span class="hl">${from}</span> ke <span class="hl">${to}</span><br>Perjalanan pertumbuhan kekayaan anda memasuki peringkat baharu! 📈`;
+                if (isSub) {
+                    speechTitleSpan.innerHTML = `🎊 Tahniah, sub-akaun anda berjaya dinaikkan pangkat dari <span class="hl">${from}</span> ke <span class="hl">${to}</span><br>Perjalanan pertumbuhan kekayaan anda memasuki peringkat baharu! 📈`;
+                } else {
+                    speechTitleSpan.innerHTML = `🎊 Tahniah atas kenaikan pangkat anda dari <span class="hl">${from}</span> ke <span class="hl">${to}</span><br>Perjalanan pertumbuhan kekayaan anda memasuki peringkat baharu! 📈`;
+                }
             }
 
-            // 礼包区块：有奖励时完整显示，无奖励时只显示退还（无标题头）
+            // 礼包区块
             let rewardHtml = '';
             if(hasAny){
                 if(currentLang === 'cn'){
@@ -807,7 +854,6 @@
                     rewardHtml = base;
                 }
             } else {
-                // 无奖励：只显示退还，无标题头
                 if(currentLang === 'cn'){
                     rewardHtml = `✅ <strong>全额退还</strong>：${from}保障金已原路返还`;
                 } else if(currentLang === 'en'){
@@ -818,14 +864,14 @@
             }
             refundBlockDiv.innerHTML = rewardHtml;
 
-            // 现金代码 + 抽奖区块（独立显示）
+            // 现金代码 + 抽奖 + 子账号提示（子账号不额外显示，因为标题已体现）
             let extraHtml = '';
             if(cashEnabled){
                 if(currentLang === 'cn') extraHtml += '<div style="background:#FDF6E3; border-radius: 60px; padding: 8px 16px; margin: 8px 0;">💵 *现金代码已发放，请查收* 💪</div>';
                 else if(currentLang === 'en') extraHtml += '<div style="background:#FDF6E3; border-radius: 60px; padding: 8px 16px; margin: 8px 0;">💵 *Cash code has been sent, please check* 💪</div>';
                 else extraHtml += '<div style="background:#FDF6E3; border-radius: 60px; padding: 8px 16px; margin: 8px 0;">💵 *Kod tunai telah dihantar, sila semak* 💪</div>';
             }
-            // 抽奖区块：合并显示，分享提示只出现一次
+            // 抽奖区块
             if (luckyEnabled || superDrawEnabled) {
                 let drawHtml = '';
                 if (currentLang === 'cn') {
@@ -939,7 +985,8 @@
         if(extraAmountInput) extraAmountInput.addEventListener('input', refreshAll);
         cashCheck.addEventListener('change', (e) => { cashEnabled = e.target.checked; refreshAll(); });
         luckyCheck.addEventListener('change', (e) => { luckyEnabled = e.target.checked; refreshAll(); });
-        superDrawCheck.addEventListener('change', (e) => { superDrawEnabled = e.target.checked; refreshAll(); }); // 新增
+        superDrawCheck.addEventListener('change', (e) => { superDrawEnabled = e.target.checked; refreshAll(); });
+        subAccountCheck.addEventListener('change', (e) => { subAccountEnabled = e.target.checked; refreshAll(); }); // 子账号联动
         
         copyBtn.addEventListener('click', () => {
             const finalText = generateOptimizedSpeech();
@@ -957,7 +1004,7 @@
         }
         renderLevelGrid();
 
-        // 每段晋升预设金额录入格（活动 / 额外）
+        // 每段晋升预设金额录入格
         function renderPresetGrid() {
             const grid = document.getElementById('presetQuickGrid');
             grid.innerHTML = PAIRS.map(p => `
@@ -973,7 +1020,6 @@
             });
         }
 
-        // localStorage 保存 / 恢复预设金额（避免刷新后丢失）
         const PRESET_KEY = 'rs_promo_preset_amounts_v1';
 
         function savePresetAmounts() {
@@ -1004,7 +1050,6 @@
 
         loadPresetAmounts();
 
-        // 预设格输入：保存；若正是当前晋升段，立即同步到上方金额框
         window.onPresetInput = function(el) {
             presetAmounts[el.dataset.p][el.dataset.k] = el.value;
             savePresetAmounts();
@@ -1016,7 +1061,6 @@
             }
         };
 
-        // 覆盖当前晋升段的等级列表（跨段晋升时是 R1,R2,R3 这样的序列）
         function levelSpanLevels() {
             const a = parseInt(fromLevel.replace('R',''));
             const b = parseInt(toLevel.replace('R',''));
@@ -1025,7 +1069,6 @@
             return arr;
         }
 
-        // 把晋升区间内各段预设金额求和，填入上方金额框
         function applyPresetToInputs() {
             const needed = levelSpanLevels();
             let act = 0, ext = 0;
@@ -1037,7 +1080,7 @@
             if(extraAmountInput) extraAmountInput.value = ext ? String(ext) : '';
         }
 
-        // 默认将活动奖励和额外奖励设为0，方便测试无奖励场景
+        // 初始化
         activityPercentInput.value = '0';
         extraPercentInput.value = '0';
         renderPresetGrid();
