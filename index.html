@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-    <title>晋升荣耀·智能奖励｜三语话术 · 子账号 · 无奖励时仅显示退还</title>
+    <title>晋升荣耀·智能奖励｜三语话术 · AI智能喂养</title>
     <style>
         * {
             margin: 0;
@@ -11,13 +11,11 @@
             box-sizing: border-box;
             font-family: 'Segoe UI', 'Inter', system-ui, -apple-system, Roboto, sans-serif;
         }
-
         body {
             background: linear-gradient(145deg, #eef7ef 0%, #d4e8dc 100%);
             min-height: 100vh;
             padding: 2rem 1rem;
         }
-
         .prestige-card {
             max-width: 1350px;
             margin: 0 auto;
@@ -29,7 +27,6 @@
             border: 2px solid rgba(200, 235, 210, 0.8);
             transition: all 0.2s;
         }
-
         h1 {
             font-size: 2.1rem;
             font-weight: 800;
@@ -40,7 +37,6 @@
             gap: 12px;
             margin-bottom: 0.5rem;
         }
-
         h1 small {
             background: #fef0cd;
             font-size: 0.9rem;
@@ -49,7 +45,6 @@
             border-radius: 60px;
             color: #b36b1a;
         }
-
         .subhead {
             font-size: 0.95rem;
             color: #2b7a57;
@@ -60,7 +55,6 @@
             margin-bottom: 1.8rem;
             border-left: 5px solid #f2c94c;
         }
-
         .level-zone {
             background: #e2f1e8;
             border-radius: 4rem;
@@ -68,7 +62,6 @@
             margin-bottom: 1.5rem;
             border: 2px solid #c4e0d0;
         }
-
         .level-pair {
             display: flex;
             flex-wrap: wrap;
@@ -76,11 +69,7 @@
             align-items: center;
             gap: 1.5rem;
         }
-
-        .level-group {
-            text-align: center;
-        }
-
+        .level-group { text-align: center; }
         .level-group span.label {
             font-weight: 700;
             background: white;
@@ -91,14 +80,12 @@
             display: inline-block;
             margin-bottom: 10px;
         }
-
         .level-btns {
             display: flex;
             flex-wrap: wrap;
             justify-content: center;
             gap: 8px;
         }
-
         .level-btns button {
             background: white;
             border: none;
@@ -113,20 +100,17 @@
             border: 1px solid #bcdfcc;
             min-width: 65px;
         }
-
         .level-btns button.active {
             background: #1e4b3a;
             color: white;
             border-color: #fbe3a0;
             box-shadow: 0 8px 15px -6px #1e5b43;
         }
-
         .arrow-emoj {
             font-size: 2.2rem;
             color: #6d9f83;
             font-weight: 500;
         }
-
         .bonus-panel {
             display: flex;
             flex-wrap: wrap;
@@ -139,7 +123,6 @@
             margin-bottom: 1.3rem;
             border: 2px solid #e1efda;
         }
-
         .bonus-inputs {
             display: flex;
             flex-wrap: wrap;
@@ -148,7 +131,6 @@
             padding: 0.4rem 1rem;
             border-radius: 70px;
         }
-
         .bonus-item {
             background: white;
             padding: 0.2rem 1rem;
@@ -159,7 +141,6 @@
             flex-wrap: wrap;
             box-shadow: 0 1px 4px rgba(0,0,0,0.02);
         }
-
         .bonus-item label {
             font-weight: 700;
             color: #226e4a;
@@ -168,7 +149,6 @@
             border-radius: 40px;
             font-size: 0.9rem;
         }
-
         .bonus-item input {
             width: 90px;
             padding: 6px 10px;
@@ -178,7 +158,6 @@
             text-align: center;
             font-size: 0.9rem;
         }
-
         .preset-cell {
             background: white;
             border-radius: 40px;
@@ -194,9 +173,7 @@
             gap: 4px;
             align-items: center;
         }
-
         .preset-cell .lvname { color: #135a3c; }
-
         .preset-cell input {
             width: 72px;
             padding: 5px 8px;
@@ -206,9 +183,7 @@
             text-align: center;
             font-size: 0.85rem;
         }
-
         .preset-cell input:focus { outline: none; border-color: #1e7e5a; }
-
         .calc-hint {
             font-size: 0.7rem;
             background: #fef7e0;
@@ -216,7 +191,6 @@
             border-radius: 40px;
             color: #9b741f;
         }
-
         .copy-main-btn {
             background: #1d5a41;
             border: none;
@@ -233,11 +207,7 @@
             transition: 0.1s;
             box-shadow: 0 6px 14px rgba(20, 70, 30, 0.25);
         }
-
-        .copy-main-btn:active {
-            transform: scale(0.97);
-        }
-
+        .copy-main-btn:active { transform: scale(0.97); }
         .feature-flags {
             display: flex;
             flex-wrap: wrap;
@@ -248,7 +218,6 @@
             margin-bottom: 1.3rem;
             border: 2px solid #ffe1a0;
         }
-
         .flag-item {
             display: flex;
             align-items: center;
@@ -261,40 +230,36 @@
             cursor: pointer;
             box-shadow: 0 1px 5px rgba(0,0,0,0.05);
         }
-
         .flag-item input {
             width: 19px;
             height: 19px;
             accent-color: #ca9622;
             cursor: pointer;
         }
-
-        /* 超级大抽奖样式 */
         .super-draw-flag {
             background: #fff3e0;
             border: 2px solid #e6a017;
             color: #a85800;
         }
-        .super-draw-flag input {
-            accent-color: #d48c0c;
-        }
-
-        /* 子账号样式 */
+        .super-draw-flag input { accent-color: #d48c0c; }
         .subaccount-flag {
             background: #e8f0fe;
             border: 2px solid #4a7dff;
             color: #1a3d8f;
         }
-        .subaccount-flag input {
-            accent-color: #2a5cdb;
+        .subaccount-flag input { accent-color: #2a5cdb; }
+        /* AI 智能喂养按钮样式 */
+        .ai-flag {
+            background: #e6f7f0;
+            border: 2px solid #2b8c6b;
+            color: #0b4b34;
         }
-
+        .ai-flag input { accent-color: #2b8c6b; }
         .lang-bar {
             display: flex;
             justify-content: flex-end;
             margin-bottom: 1rem;
         }
-
         .lang-group {
             background: #e3f1e9;
             padding: 0.25rem;
@@ -302,7 +267,6 @@
             display: flex;
             gap: 6px;
         }
-
         .lang-group button {
             background: white;
             border: none;
@@ -314,12 +278,10 @@
             color: #226e4a;
             font-size: 0.85rem;
         }
-
         .lang-group button.active {
             background: #226e4a;
             color: white;
         }
-
         .speech-card {
             background: #ffffff;
             border-radius: 2.5rem;
@@ -328,7 +290,6 @@
             border: 2px solid #d9f0e2;
             margin: 1rem 0 1.5rem;
         }
-
         .speech-title {
             font-size: 1.7rem;
             font-weight: 800;
@@ -336,14 +297,12 @@
             color: #0c4732;
             margin-bottom: 1rem;
         }
-
         .speech-title span.hl {
             background: #fef1bf;
             padding: 0 10px;
             border-radius: 60px;
             display: inline-block;
         }
-
         .refund-badge {
             background: #f3fcf5;
             border-radius: 2rem;
@@ -354,7 +313,6 @@
             line-height: 1.5;
             transition: all 0.1s;
         }
-
         .income-dashboard {
             display: flex;
             flex-wrap: wrap;
@@ -365,24 +323,18 @@
             margin: 1rem 0;
             justify-content: space-around;
         }
-
-        .income-stat {
-            text-align: center;
-        }
-
+        .income-stat { text-align: center; }
         .income-stat .label {
             font-size: 0.8rem;
             font-weight: 600;
             text-transform: uppercase;
             color: #407a5d;
         }
-
         .income-stat .value {
             font-size: 1.6rem;
             font-weight: 800;
             color: #1b6e48;
         }
-
         .ps-message {
             border-top: 2px solid #d1e8db;
             margin-top: 1.2rem;
@@ -391,14 +343,12 @@
             font-style: italic;
             color: #4a7862;
         }
-
         .mini-table {
             background: #eef5f0;
             border-radius: 2rem;
             padding: 0.8rem 1.2rem;
             margin-top: 0.5rem;
         }
-
         .level-grid {
             display: flex;
             flex-wrap: wrap;
@@ -406,7 +356,6 @@
             justify-content: center;
             margin-top: 10px;
         }
-
         .level-card-mini {
             background: white;
             border-radius: 40px;
@@ -418,25 +367,17 @@
             font-size: 0.8rem;
             box-shadow: 0 1px 4px rgba(0,0,0,0.05);
         }
-
-        button {
-            transition: all 0.1s ease;
-        }
-
+        button { transition: all 0.1s ease; }
         @media (max-width: 720px) {
-            .prestige-card {
-                padding: 1.2rem;
-            }
-            .speech-title {
-                font-size: 1.3rem;
-            }
+            .prestige-card { padding: 1.2rem; }
+            .speech-title { font-size: 1.3rem; }
         }
     </style>
 </head>
 <body>
 <div class="prestige-card" id="app">
-    <h1>✨ 晋升荣耀·智能奖励 <small>差价+活动奖励+现金代码+幸运抽奖+子账号</small></h1>
-    <div class="subhead">🎯 奖励为0时仅显示全额退还 | 话术内无空行 | 三语一键复制 | 子账号联动</div>
+    <h1>✨ 晋升荣耀·智能奖励 <small>差价+活动奖励+现金代码+幸运抽奖+AI智能喂养</small></h1>
+    <div class="subhead">🎯 奖励为0时仅显示全额退还 | 话术内无空行 | 三语一键复制 | AI智能喂养联动</div>
 
     <div class="level-zone">
         <div class="level-pair">
@@ -494,9 +435,12 @@
         <label class="flag-item super-draw-flag">
             <input type="checkbox" id="superDrawCheck"> 🎰 超级大抽奖
         </label>
-        <!-- 新增子账号按钮 -->
         <label class="flag-item subaccount-flag">
             <input type="checkbox" id="subAccountCheck"> 👤 子账号
+        </label>
+        <!-- 新增 AI 智能喂养按钮 -->
+        <label class="flag-item ai-flag">
+            <input type="checkbox" id="aiFeedingCheck"> 🤖 AI智能喂养
         </label>
     </div>
 
@@ -554,9 +498,10 @@
         let cashEnabled = false;
         let luckyEnabled = false;
         let superDrawEnabled = false;
-        let subAccountEnabled = false; // 新增子账号标志
+        let subAccountEnabled = false;
+        // 新增 AI智能喂养 标志
+        let aiFeedingEnabled = false;
 
-        // 每段晋升预设金额（R1→R2 ... R8→R9，单位 RM，可自定义）
         const PAIRS = [];
         for(let i = 1; i <= 8; i++) PAIRS.push(`R${i}→R${i+1}`);
         let presetAmounts = PAIRS.reduce((m, p) => (m[p] = { act: '', ext: '' }, m), {});
@@ -569,7 +514,9 @@
         const cashCheck = document.getElementById('cashCodeCheck');
         const luckyCheck = document.getElementById('luckyDrawCheck');
         const superDrawCheck = document.getElementById('superDrawCheck');
-        const subAccountCheck = document.getElementById('subAccountCheck'); // 新增子账号checkbox
+        const subAccountCheck = document.getElementById('subAccountCheck');
+        // AI智能喂养 checkbox
+        const aiFeedingCheck = document.getElementById('aiFeedingCheck');
         const copyBtn = document.getElementById('copySpeechBtn');
 
         const speechTitleSpan = document.getElementById('speechTitle');
@@ -643,7 +590,7 @@
             }
         }
 
-        // 生成无空行话术（紧凑）—— 支持子账号
+        // 生成话术（加入AI智能喂养）
         function generateOptimizedSpeech() {
             const from = fromLevel;
             const to = toLevel;
@@ -657,12 +604,13 @@
             const cashActive = cashEnabled;
             const luckyActive = luckyEnabled;
             const superDrawActive = superDrawEnabled;
-            const isSub = subAccountEnabled; // 子账号标志
+            const isSub = subAccountEnabled;
+            const aiActive = aiFeedingEnabled;
 
             const hasAnyBonus = hasAnyActivity() || hasAnyExtra();
             const hasAnyDraw = luckyActive || superDrawActive;
 
-            // ===== 标题 =====
+            // 标题
             let titleRaw = '';
             if(currentLang === 'cn'){
                 if (isSub) {
@@ -684,7 +632,7 @@
                 }
             }
 
-            // ===== 晋升礼包 =====
+            // 晋升礼包
             let rewardDetail = '';
             if(hasAnyBonus) {
                 if(currentLang === 'cn'){
@@ -707,7 +655,6 @@
                     rewardDetail = line;
                 }
             } else {
-                // 无奖励：仅退还
                 if(currentLang === 'cn'){
                     rewardDetail = `✅ *全额退还*：${from}保障金已原路返还`;
                 } else if(currentLang === 'en'){
@@ -717,7 +664,15 @@
                 }
             }
 
-            // ===== 现金代码 =====
+            // AI智能喂养
+            let aiText = '';
+            if (aiActive) {
+                if (currentLang === 'cn') aiText = '*获赠的价值RM1880的AI智能喂养已开通* 💪';
+                else if (currentLang === 'en') aiText = '*Complimentary AI Smart Feeding worth RM1880 has been activated* 💪';
+                else aiText = '*Pemberian Makanan Pintar AI bernilai RM1880 telah diaktifkan* 💪';
+            }
+
+            // 现金代码
             let cashText = '';
             if(cashActive){
                 if(currentLang === 'cn') cashText = '*现金代码已发放，请查收* 💪';
@@ -725,7 +680,7 @@
                 else cashText = '*Kod tunai telah dihantar, sila semak* 💪';
             }
 
-            // ===== 抽奖 =====
+            // 抽奖
             let drawText = '';
             if (hasAnyDraw) {
                 if (currentLang === 'cn') {
@@ -767,7 +722,7 @@
                 }
             }
 
-            // ===== 收益 =====
+            // 收益
             let incomeSection = '';
             if(currentLang === 'cn'){
                 incomeSection = `💸 *${to} 收益*：\n每个工作日：*${formatMoneyRM(dailyVal)}*\n30个工作日：*${formatMoneyRM(monthlyVal)}*\n365个工作日：*${formatMoneyRM(yearlyVal)}*`;
@@ -777,14 +732,16 @@
                 incomeSection = `💸 *Pendapatan ${to}*:\nSetiap hari bekerja: *${formatMoneyRM(dailyVal)}*\n30 hari bekerja: *${formatMoneyRM(monthlyVal)}*\n365 hari bekerja: *${formatMoneyRM(yearlyVal)}*`;
             }
 
-            // ===== 结尾 =====
+            // 结尾
             let closingLine = '';
             if(currentLang === 'cn') closingLine = '🐄💪 时间会给出最好的答案，让我们创造更多可能！✨';
             else if(currentLang === 'en') closingLine = '🐄💪 Time will give the best answer, let’s create more possibilities! ✨';
             else closingLine = '🐄💪 Masa akan memberikan jawapan terbaik, mari kita cipta lebih banyak kemungkinan! ✨';
 
+            // 组装：标题 → 礼包 → AI智能喂养 → 现金代码 → 抽奖 → 收益 → 结尾
             let parts = [titleRaw];
             if(rewardDetail) parts.push(rewardDetail);
+            if(aiText) parts.push(aiText);
             if(cashText) parts.push(cashText);
             if(drawText) parts.push(drawText);
             parts.push(incomeSection);
@@ -864,8 +821,14 @@
             }
             refundBlockDiv.innerHTML = rewardHtml;
 
-            // 现金代码 + 抽奖 + 子账号提示（子账号不额外显示，因为标题已体现）
+            // 额外功能：AI智能喂养 + 现金代码 + 抽奖
             let extraHtml = '';
+            // AI智能喂养提示
+            if (aiFeedingEnabled) {
+                if (currentLang === 'cn') extraHtml += '<div style="background:#E0F2E9; border-radius: 60px; padding: 8px 16px; margin: 8px 0;">🤖 *获赠的价值RM1880的AI智能喂养已开通* 💪</div>';
+                else if (currentLang === 'en') extraHtml += '<div style="background:#E0F2E9; border-radius: 60px; padding: 8px 16px; margin: 8px 0;">🤖 *Complimentary AI Smart Feeding worth RM1880 has been activated* 💪</div>';
+                else extraHtml += '<div style="background:#E0F2E9; border-radius: 60px; padding: 8px 16px; margin: 8px 0;">🤖 *Pemberian Makanan Pintar AI bernilai RM1880 telah diaktifkan* 💪</div>';
+            }
             if(cashEnabled){
                 if(currentLang === 'cn') extraHtml += '<div style="background:#FDF6E3; border-radius: 60px; padding: 8px 16px; margin: 8px 0;">💵 *现金代码已发放，请查收* 💪</div>';
                 else if(currentLang === 'en') extraHtml += '<div style="background:#FDF6E3; border-radius: 60px; padding: 8px 16px; margin: 8px 0;">💵 *Cash code has been sent, please check* 💪</div>';
@@ -986,7 +949,9 @@
         cashCheck.addEventListener('change', (e) => { cashEnabled = e.target.checked; refreshAll(); });
         luckyCheck.addEventListener('change', (e) => { luckyEnabled = e.target.checked; refreshAll(); });
         superDrawCheck.addEventListener('change', (e) => { superDrawEnabled = e.target.checked; refreshAll(); });
-        subAccountCheck.addEventListener('change', (e) => { subAccountEnabled = e.target.checked; refreshAll(); }); // 子账号联动
+        subAccountCheck.addEventListener('change', (e) => { subAccountEnabled = e.target.checked; refreshAll(); });
+        // AI智能喂养 联动
+        aiFeedingCheck.addEventListener('change', (e) => { aiFeedingEnabled = e.target.checked; refreshAll(); });
         
         copyBtn.addEventListener('click', () => {
             const finalText = generateOptimizedSpeech();
@@ -1004,7 +969,6 @@
         }
         renderLevelGrid();
 
-        // 每段晋升预设金额录入格
         function renderPresetGrid() {
             const grid = document.getElementById('presetQuickGrid');
             grid.innerHTML = PAIRS.map(p => `
