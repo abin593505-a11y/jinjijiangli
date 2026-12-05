@@ -257,7 +257,10 @@
         .lang-bar {
             display: flex;
             justify-content: flex-end;
+            align-items: center;
+            gap: 16px;
             margin-bottom: 1rem;
+            flex-wrap: wrap;
         }
         .lang-group {
             background: #e3f1e9;
@@ -469,7 +472,9 @@
         </label>
     </div>
 
+    <!-- 语言栏已调整：复制按钮移至语言切换左侧 -->
     <div class="lang-bar">
+        <button class="copy-main-btn" id="copySpeechBtn">📋 复制晋升话术</button>
         <div class="lang-group" id="langGroup">
             <button data-lang="cn">🇨🇳 中文</button>
             <button data-lang="en">🇬🇧 English</button>
@@ -489,7 +494,7 @@
         <div id="motivationLine" class="ps-message">🐄💪 时间会给出最好的答案，让我们创造更多可能！✨</div>
     </div>
 
-    <!-- 奖励输入区已移动到话术下方 -->
+    <!-- 奖励输入区（保留在话术下方，复制按钮已移动，这里仅保留输入字段） -->
     <div class="bonus-panel" style="margin-top: 20px;">
         <div class="bonus-inputs">
             <div class="bonus-item">
@@ -511,7 +516,7 @@
                 <input type="number" id="extraAmount" value="" step="0.01" min="0" placeholder="RM">
             </div>
         </div>
-        <button class="copy-main-btn" id="copySpeechBtn">📋 复制晋升话术</button>
+        <!-- 原复制按钮已移走，此处留空以保持布局平衡，但不需要额外元素 -->
     </div>
 
     <div class="mini-table">
