@@ -248,7 +248,6 @@
             color: #1a3d8f;
         }
         .subaccount-flag input { accent-color: #2a5cdb; }
-        /* AI 智能喂养按钮样式 */
         .ai-flag {
             background: #e6f7f0;
             border: 2px solid #2b8c6b;
@@ -372,6 +371,42 @@
             .prestige-card { padding: 1.2rem; }
             .speech-title { font-size: 1.3rem; }
         }
+        /* 子账号赠送按钮组样式 */
+        .sub-gift-group {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 6px;
+            background: #e8f0fe;
+            border-radius: 60px;
+            padding: 0.4rem 1.2rem;
+            margin-bottom: 1rem;
+            border: 2px solid #a0b8ff;
+        }
+        .sub-gift-group .gift-label {
+            font-weight: 800;
+            color: #1a3d8f;
+            font-size: 0.9rem;
+            margin-right: 4px;
+        }
+        .sub-gift-btn {
+            background: white;
+            border: 2px solid #a0b8ff;
+            padding: 5px 14px;
+            border-radius: 40px;
+            font-weight: 700;
+            font-size: 0.8rem;
+            color: #1a3d8f;
+            cursor: pointer;
+        }
+        .sub-gift-btn:hover {
+            background: #d0e0ff;
+        }
+        .sub-gift-btn.active {
+            background: #1a3d8f;
+            color: white;
+            border-color: #1a3d8f;
+        }
     </style>
 </head>
 <body>
@@ -401,28 +436,19 @@
         </div>
     </div>
 
-    <div class="bonus-panel">
-        <div class="bonus-inputs">
-            <div class="bonus-item">
-                <label>🎉 活动奖励 %</label>
-                <input type="number" id="activityPercent" value="0" step="0.5" min="0">
-                <span class="calc-hint" id="activityHint">基于差价</span>
-            </div>
-            <div class="bonus-item">
-                <label>💵 活动奖励金额</label>
-                <input type="number" id="activityAmount" value="" step="0.01" min="0" placeholder="RM">
-            </div>
-            <div class="bonus-item">
-                <label>🎁 额外奖励 %</label>
-                <input type="number" id="extraPercent" value="0" step="0.5" min="0">
-                <span class="calc-hint" id="extraHint">基于差价</span>
-            </div>
-            <div class="bonus-item">
-                <label>💵 额外奖励金额</label>
-                <input type="number" id="extraAmount" value="" step="0.01" min="0" placeholder="RM">
-            </div>
-        </div>
-        <button class="copy-main-btn" id="copySpeechBtn">📋 复制晋升话术</button>
+    <!-- 原奖励输入区位置：新增子账号赠送按钮组（联动话术） -->
+    <div class="sub-gift-group">
+        <span class="gift-label">🎁 额外赠送子账号：</span>
+        <button class="sub-gift-btn" data-sub="R1">R1</button>
+        <button class="sub-gift-btn" data-sub="R2">R2</button>
+        <button class="sub-gift-btn" data-sub="R3">R3</button>
+        <button class="sub-gift-btn" data-sub="R4">R4</button>
+        <button class="sub-gift-btn" data-sub="R5">R5</button>
+        <button class="sub-gift-btn" data-sub="R6">R6</button>
+        <button class="sub-gift-btn" data-sub="R7">R7</button>
+        <button class="sub-gift-btn" data-sub="R8">R8</button>
+        <button class="sub-gift-btn" data-sub="R9">R9</button>
+        <button class="sub-gift-btn" data-sub="" style="border-color:#ccc; color:#888;">清除</button>
     </div>
 
     <div class="feature-flags">
@@ -438,7 +464,6 @@
         <label class="flag-item subaccount-flag">
             <input type="checkbox" id="subAccountCheck"> 👤 子账号
         </label>
-        <!-- 新增 AI 智能喂养按钮 -->
         <label class="flag-item ai-flag">
             <input type="checkbox" id="aiFeedingCheck"> 🤖 AI智能喂养
         </label>
@@ -462,6 +487,31 @@
             <div class="income-stat"><span class="label">365个工作日</span><div class="value" id="yearlyIncome">RM 5,475.00</div></div>
         </div>
         <div id="motivationLine" class="ps-message">🐄💪 时间会给出最好的答案，让我们创造更多可能！✨</div>
+    </div>
+
+    <!-- 奖励输入区已移动到话术下方 -->
+    <div class="bonus-panel" style="margin-top: 20px;">
+        <div class="bonus-inputs">
+            <div class="bonus-item">
+                <label>🎉 活动奖励 %</label>
+                <input type="number" id="activityPercent" value="0" step="0.5" min="0">
+                <span class="calc-hint" id="activityHint">基于差价</span>
+            </div>
+            <div class="bonus-item">
+                <label>💵 活动奖励金额</label>
+                <input type="number" id="activityAmount" value="" step="0.01" min="0" placeholder="RM">
+            </div>
+            <div class="bonus-item">
+                <label>🎁 额外奖励 %</label>
+                <input type="number" id="extraPercent" value="0" step="0.5" min="0">
+                <span class="calc-hint" id="extraHint">基于差价</span>
+            </div>
+            <div class="bonus-item">
+                <label>💵 额外奖励金额</label>
+                <input type="number" id="extraAmount" value="" step="0.01" min="0" placeholder="RM">
+            </div>
+        </div>
+        <button class="copy-main-btn" id="copySpeechBtn">📋 复制晋升话术</button>
     </div>
 
     <div class="mini-table">
@@ -499,8 +549,9 @@
         let luckyEnabled = false;
         let superDrawEnabled = false;
         let subAccountEnabled = false;
-        // 新增 AI智能喂养 标志
         let aiFeedingEnabled = false;
+        // 新增：赠送子账号等级（空字符串表示不赠送）
+        let subGiftLevel = '';
 
         const PAIRS = [];
         for(let i = 1; i <= 8; i++) PAIRS.push(`R${i}→R${i+1}`);
@@ -515,7 +566,6 @@
         const luckyCheck = document.getElementById('luckyDrawCheck');
         const superDrawCheck = document.getElementById('superDrawCheck');
         const subAccountCheck = document.getElementById('subAccountCheck');
-        // AI智能喂养 checkbox
         const aiFeedingCheck = document.getElementById('aiFeedingCheck');
         const copyBtn = document.getElementById('copySpeechBtn');
 
@@ -531,6 +581,9 @@
 
         const activityAmountInput = document.getElementById('activityAmount');
         const extraAmountInput = document.getElementById('extraAmount');
+
+        // 子账号赠送按钮组
+        const subGiftBtns = document.querySelectorAll('.sub-gift-btn');
 
         function getPriceDiff() {
             const fromPrice = levelData[fromLevel]?.price || 0;
@@ -590,7 +643,7 @@
             }
         }
 
-        // 生成话术（加入AI智能喂养）
+        // 生成话术（加入AI智能喂养 + 赠送子账号）
         function generateOptimizedSpeech() {
             const from = fromLevel;
             const to = toLevel;
@@ -606,6 +659,7 @@
             const superDrawActive = superDrawEnabled;
             const isSub = subAccountEnabled;
             const aiActive = aiFeedingEnabled;
+            const giftLevel = subGiftLevel; // 赠送子账号等级
 
             const hasAnyBonus = hasAnyActivity() || hasAnyExtra();
             const hasAnyDraw = luckyActive || superDrawActive;
@@ -632,7 +686,7 @@
                 }
             }
 
-            // 晋升礼包
+            // 晋升礼包（含赠送子账号提示）
             let rewardDetail = '';
             if(hasAnyBonus) {
                 if(currentLang === 'cn'){
@@ -662,6 +716,14 @@
                 } else {
                     rewardDetail = `✅ *Bayaran Balik Penuh*: Deposit ${from} dikembalikan`;
                 }
+            }
+
+            // 赠送子账号提示（单独一行，放在礼包之后）
+            let giftText = '';
+            if (giftLevel) {
+                if (currentLang === 'cn') giftText = `*恭喜你，额外获得一个 ${giftLevel} 子账号！💪*`;
+                else if (currentLang === 'en') giftText = `*Congratulations, you have received an extra ${giftLevel} sub-account! 💪*`;
+                else giftText = `*Tahniah, anda telah menerima satu lagi akaun sub ${giftLevel}! 💪*`;
             }
 
             // AI智能喂养
@@ -738,9 +800,10 @@
             else if(currentLang === 'en') closingLine = '🐄💪 Time will give the best answer, let’s create more possibilities! ✨';
             else closingLine = '🐄💪 Masa akan memberikan jawapan terbaik, mari kita cipta lebih banyak kemungkinan! ✨';
 
-            // 组装：标题 → 礼包 → AI智能喂养 → 现金代码 → 抽奖 → 收益 → 结尾
+            // 组装：标题 → 礼包 → 赠送子账号 → AI智能喂养 → 现金代码 → 抽奖 → 收益 → 结尾
             let parts = [titleRaw];
             if(rewardDetail) parts.push(rewardDetail);
+            if(giftText) parts.push(giftText);
             if(aiText) parts.push(aiText);
             if(cashText) parts.push(cashText);
             if(drawText) parts.push(drawText);
@@ -764,6 +827,7 @@
             const hasExt = hasAnyExtra();
             const hasAny = hasAct || hasExt;
             const isSub = subAccountEnabled;
+            const giftLevel = subGiftLevel;
 
             // 标题
             if(currentLang === 'cn'){
@@ -786,7 +850,7 @@
                 }
             }
 
-            // 礼包区块
+            // 礼包区块（含赠送子账号提示）
             let rewardHtml = '';
             if(hasAny){
                 if(currentLang === 'cn'){
@@ -819,11 +883,16 @@
                     rewardHtml = `✅ <strong>Bayaran Balik Penuh</strong>: Deposit ${from} dikembalikan`;
                 }
             }
+            // 追加赠送子账号提示到礼包区块下方
+            if (giftLevel) {
+                if (currentLang === 'cn') rewardHtml += `<br><span style="background:#E8F0FE; border-radius:60px; padding:4px 12px; display:inline-block; margin-top:6px;">🎁 *恭喜你，额外获得一个 ${giftLevel} 子账号！💪*</span>`;
+                else if (currentLang === 'en') rewardHtml += `<br><span style="background:#E8F0FE; border-radius:60px; padding:4px 12px; display:inline-block; margin-top:6px;">🎁 *Congratulations, you have received an extra ${giftLevel} sub-account! 💪*</span>`;
+                else rewardHtml += `<br><span style="background:#E8F0FE; border-radius:60px; padding:4px 12px; display:inline-block; margin-top:6px;">🎁 *Tahniah, anda telah menerima satu lagi akaun sub ${giftLevel}! 💪*</span>`;
+            }
             refundBlockDiv.innerHTML = rewardHtml;
 
             // 额外功能：AI智能喂养 + 现金代码 + 抽奖
             let extraHtml = '';
-            // AI智能喂养提示
             if (aiFeedingEnabled) {
                 if (currentLang === 'cn') extraHtml += '<div style="background:#E0F2E9; border-radius: 60px; padding: 8px 16px; margin: 8px 0;">🤖 *获赠的价值RM1880的AI智能喂养已开通* 💪</div>';
                 else if (currentLang === 'en') extraHtml += '<div style="background:#E0F2E9; border-radius: 60px; padding: 8px 16px; margin: 8px 0;">🤖 *Complimentary AI Smart Feeding worth RM1880 has been activated* 💪</div>';
@@ -834,7 +903,6 @@
                 else if(currentLang === 'en') extraHtml += '<div style="background:#FDF6E3; border-radius: 60px; padding: 8px 16px; margin: 8px 0;">💵 *Cash code has been sent, please check* 💪</div>';
                 else extraHtml += '<div style="background:#FDF6E3; border-radius: 60px; padding: 8px 16px; margin: 8px 0;">💵 *Kod tunai telah dihantar, sila semak* 💪</div>';
             }
-            // 抽奖区块
             if (luckyEnabled || superDrawEnabled) {
                 let drawHtml = '';
                 if (currentLang === 'cn') {
@@ -897,6 +965,11 @@
             document.querySelectorAll('[data-lang]').forEach(btn => {
                 btn.classList.toggle('active', btn.getAttribute('data-lang') === currentLang);
             });
+            // 同步子账号赠送按钮高亮
+            subGiftBtns.forEach(btn => {
+                const val = btn.getAttribute('data-sub');
+                btn.classList.toggle('active', val === subGiftLevel);
+            });
         }
 
         function handleFromClick(lvl){
@@ -950,9 +1023,17 @@
         luckyCheck.addEventListener('change', (e) => { luckyEnabled = e.target.checked; refreshAll(); });
         superDrawCheck.addEventListener('change', (e) => { superDrawEnabled = e.target.checked; refreshAll(); });
         subAccountCheck.addEventListener('change', (e) => { subAccountEnabled = e.target.checked; refreshAll(); });
-        // AI智能喂养 联动
         aiFeedingCheck.addEventListener('change', (e) => { aiFeedingEnabled = e.target.checked; refreshAll(); });
-        
+
+        // 子账号赠送按钮点击事件
+        subGiftBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const val = btn.getAttribute('data-sub');
+                subGiftLevel = val;
+                refreshAll();
+            });
+        });
+
         copyBtn.addEventListener('click', () => {
             const finalText = generateOptimizedSpeech();
             navigator.clipboard.writeText(finalText).then(() => {
